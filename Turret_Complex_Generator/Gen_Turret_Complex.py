@@ -1,36 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Gen_Turret_Complex.py : genere un schematic Mindustry (.msch) viable en une seule commande.
-
-Usage :
-    python Gen_Turret_Complex.py <largeur> <hauteur> <ressource1> [ressource2 ...]
-        --data <data.json> <sortie.msch>
-        [--no-wall]
-        [--duree <sec>]
-        [--ammo <ammo1> <ammo2> ...]
-        [--out <dossier>]
-
-Exemple :
-    python Gen_Turret_Complex.py 35 35 silicon titanium copper thorium graphite --data data.json --ammo copper titanium thorium silicon graphite Mindustry_Schemas_Output\\Sh7.msch
-    python Gen_Turret_Complex.py 35 35 energy liquids metaglass lead silicon titanium copper thorium graphite plastinium --data data.json --ammo copper titanium thorium plastinium silicon graphite Mindustry_Schemas_Output\Sh11.msch
-    
-    c'est bcp mieux!
-
-    input: python Gen_Turret_Complex.py 35 35 energy liquids metaglass lead silicon titanium copper thorium graphite surge-alloy --data data.json --ammo copper titanium thorium silicon graphite surge-alloy Mindustry_Schemas_Output\Sh11.msch
-
-    mais
-    
-Equivalent des etapes manuelles :
-    0) npm install -g msch-generate              (si absent)
-    1) python turret_complex.py <params>         -> schema.txt, legend.json, ...
-    2) python ascii_to_tiles.py schema.txt legend.json tiles.json
-    3) node write_msch.mjs tiles.json <sortie.msch>
+r"""
+Gen_Turret_Complex.py : genere un schematic Mindustry (.msch) viable en une seule commande
+avec encodage binaire automatique des Mass Drivers, ponts explicites et processeurs (.mlog + liens),
+et sauvegarde le fichier .msch final avec un nom incluant toutes les munitions entrantes.
 """
 import argparse
+import json
 import os
-import sys
+import shutil
 import subprocess
+import sys
 
 
 def run_step(cmd: list, step_name: str, stream_live: bool = False):
@@ -67,6 +47,49 @@ def extraire_cible_msch(liste_args: list, defaut_msch: str) -> str:
         if elem.lower().endswith(".msch"):
             return liste_args.pop(idx)
     return defaut_msch
+
+
+def extraire_munitions_entrantes(work_dir: str, fallback_ammo: list) -> list:
+    ammo_json = os.path.join(work_dir, "ammo_report.json")
+    if os.path.isfile(ammo_json):
+        try:
+            with open(ammo_json, "r", encoding="utf-8") as f_in:
+                data_a = json.load(f_in)
+                if isinstance(data_a, dict) and data_a.get("munitions_entrantes"):
+                    return sorted(
+                        str(x).replace("_", "-") for x in data_a["munitions_entrantes"]
+                    )
+        except Exception:
+            pass
+
+    legend_json = os.path.join(work_dir, "legend.json")
+    mun_trouvees = set()
+    if os.path.isfile(legend_json):
+        try:
+            with open(legend_json, "r", encoding="utf-8") as f_leg:
+                leg = json.load(f_leg)
+            for info in leg.values():
+                if isinstance(info, dict) and info.get("config"):
+                    cfg = str(info["config"]).replace("_", "-").strip()
+                    if cfg:
+                        mun_trouvees.add(cfg)
+        except Exception:
+            pass
+
+    if mun_trouvees:
+        return sorted(mun_trouvees)
+    return sorted(set(fallback_ammo)) if fallback_ammo else ["power-only"]
+
+
+def construire_nom_msch_avec_munitions(output_msch: str, munitions: list) -> str:
+    dossier = os.path.dirname(output_msch)
+    base, ext = os.path.splitext(os.path.basename(output_msch))
+    suffixe_ammo = "_".join(m.replace("_", "-") for m in munitions) if munitions else "power"
+    marqueur = f"__ammo_{suffixe_ammo}"
+    if marqueur in base:
+        return output_msch
+    nouveau_nom = f"{base}{marqueur}{ext or '.msch'}"
+    return os.path.join(dossier, nouveau_nom)
 
 
 def main():
@@ -141,16 +164,31 @@ def main():
 
     schema_txt = os.path.join(work_dir, "schema.txt")
     legend_json = os.path.join(work_dir, "legend.json")
+    logic_json = os.path.join(work_dir, "logic_and_links.json")
     tiles_json = os.path.join(work_dir, "tiles_input.json")
+    patch_json = os.path.join(work_dir, "msch_patch.json")
 
     cmd_step2 = [sys.executable, ascii_script, schema_txt, legend_json, tiles_json]
-    run_step(cmd_step2, "2/3 - Conversion ASCII vers Tuiles Mindustry (ascii_to_tiles.py)")
+    if os.path.isfile(logic_json):
+        cmd_step2.append(logic_json)
+    run_step(cmd_step2, "2/3 - Conversion ASCII vers Tuiles + Patch Logique (ascii_to_tiles.py)")
 
-    cmd_step3 = ["node", mjs_script, tiles_json, output_msch]
-    run_step(cmd_step3, "3/3 - Compilation Binaire Mindustry .msch (write_msch.mjs)")
+    munitions_actives = extraire_munitions_entrantes(work_dir, ammo_list)
+    output_msch_ammo = construire_nom_msch_avec_munitions(output_msch, munitions_actives)
 
-    print(f"\nSUCCES TOTAL ! Fichier .msch genere : {output_msch}")
-    print(f"Fichiers intermediaires et rapports : {work_dir}")
+    cmd_step3 = ["node", mjs_script, tiles_json, output_msch_ammo]
+    if os.path.isfile(patch_json):
+        cmd_step3.append(patch_json)
+    run_step(cmd_step3, "3/3 - Compilation Binaire Mindustry .msch + Encodage Logique (write_msch.mjs)")
+
+    if os.path.isfile(output_msch_ammo) and os.path.abspath(output_msch_ammo) != os.path.abspath(output_msch):
+        shutil.copy2(output_msch_ammo, output_msch)
+
+    print(f"\nSUCCES TOTAL !")
+    print(f"  -> Munitions a injecter en entree : {', '.join(munitions_actives)}")
+    print(f"  -> Fichier .msch (nomme avec munitions) : {output_msch_ammo}")
+    print(f"  -> Copie .msch standard                : {output_msch}")
+    print(f"  -> Fichiers intermediaires et rapports : {work_dir}")
 
 
 if __name__ == "__main__":

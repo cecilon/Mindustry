@@ -1,0 +1,238 @@
+{
+  "width": 40,
+  "height": 40,
+  "point2_patches": [
+    {
+      "block": "bridge-conduit",
+      "label": "bridge(7,39)->(7,36)",
+      "tile_x": 7,
+      "tile_y": 0,
+      "dx": 0,
+      "dy": 3
+    },
+    {
+      "block": "bridge-conduit",
+      "label": "bridge(7,32)->(7,30)",
+      "tile_x": 7,
+      "tile_y": 7,
+      "dx": 0,
+      "dy": 2
+    },
+    {
+      "block": "bridge-conduit",
+      "label": "bridge(7,25)->(7,21)",
+      "tile_x": 7,
+      "tile_y": 14,
+      "dx": 0,
+      "dy": 4
+    },
+    {
+      "block": "bridge-conduit",
+      "label": "bridge(7,21)->(7,18)",
+      "tile_x": 7,
+      "tile_y": 18,
+      "dx": 0,
+      "dy": 3
+    },
+    {
+      "block": "bridge-conduit",
+      "label": "bridge(7,13)->(7,11)",
+      "tile_x": 7,
+      "tile_y": 26,
+      "dx": 0,
+      "dy": 2
+    },
+    {
+      "block": "bridge-conduit",
+      "label": "bridge(7,10)->(7,7)",
+      "tile_x": 7,
+      "tile_y": 29,
+      "dx": 0,
+      "dy": 3
+    },
+    {
+      "block": "phase-conveyor",
+      "label": "bridge(34,29)->(34,28)",
+      "tile_x": 34,
+      "tile_y": 10,
+      "dx": 0,
+      "dy": 1
+    },
+    {
+      "block": "phase-conveyor",
+      "label": "bridge(34,28)->(34,27)",
+      "tile_x": 34,
+      "tile_y": 11,
+      "dx": 0,
+      "dy": 1
+    },
+    {
+      "block": "phase-conveyor",
+      "label": "bridge(34,27)->(34,26)",
+      "tile_x": 34,
+      "tile_y": 12,
+      "dx": 0,
+      "dy": 1
+    },
+    {
+      "block": "phase-conveyor",
+      "label": "bridge(34,39)->(34,37)",
+      "tile_x": 34,
+      "tile_y": 0,
+      "dx": 0,
+      "dy": 2
+    },
+    {
+      "block": "mass-driver",
+      "label": "L1",
+      "tile_x": 4,
+      "tile_y": 36,
+      "dx": 32,
+      "dy": -32
+    },
+    {
+      "block": "mass-driver",
+      "label": "L2",
+      "tile_x": 4,
+      "tile_y": 24,
+      "dx": 32,
+      "dy": -8
+    },
+    {
+      "block": "mass-driver",
+      "label": "L3",
+      "tile_x": 4,
+      "tile_y": 13,
+      "dx": 32,
+      "dy": 12
+    },
+    {
+      "block": "mass-driver",
+      "label": "L4",
+      "tile_x": 4,
+      "tile_y": 6,
+      "dx": 32,
+      "dy": 29
+    }
+  ],
+  "processor_patches": [
+    {
+      "role": "overflow",
+      "block": "logic-processor",
+      "tile_x": 32,
+      "tile_y": 20,
+      "mlog": "sensor count bridge1 @totalItems\nop greaterThanEq open count 6\ncontrol enabled conveyor1 open 0 0 0\n",
+      "links": [
+        {
+          "name": "bridge1",
+          "dx": 2,
+          "dy": -18
+        },
+        {
+          "name": "conveyor1",
+          "dx": 3,
+          "dy": 11
+        }
+      ]
+    },
+    {
+      "role": "overrange_1",
+      "block": "logic-processor",
+      "tile_x": 24,
+      "tile_y": 28,
+      "mlog": "radar enemy any any distance foreshadow1 1 target\njump 25 equal target null\nsensor tx target @x\nsensor ty target @y\nset i 0\ngetlink tur i\njump 22 equal tur foreshadow1\nsensor r tur @range\njump 22 lessThanEq r 0\nsensor bx tur @x\nsensor by tur @y\nop sub dx tx bx\nop sub dy ty by\nop len dist dx dy\njump 22 lessThanEq dist r\nop add rMax r 5\njump 22 greaterThan dist rMax\nsensor ct tur @controlled\nsensor sh tur @shooting\njump 21 equal ct @ctrlProcessor\njump 22 equal sh 1\ncontrol shootp tur target 1\nop add i i 1\njump 5 lessThan i @links\njump 0 always 0 0\nset i 0\ngetlink tur i\njump 35 equal tur foreshadow1\nsensor ct tur @controlled\njump 35 notEqual ct @ctrlProcessor\nsensor sh tur @shooting\njump 35 equal sh 0\nsensor bx tur @x\nsensor by tur @y\ncontrol shoot tur bx by 0\nop add i i 1\njump 26 lessThan i @links\njump 0 always 0 0\n",
+      "links": [
+        {
+          "name": "foreshadow1",
+          "dx": -15,
+          "dy": 1
+        },
+        {
+          "name": "meltdown1",
+          "dx": -16,
+          "dy": 6
+        },
+        {
+          "name": "meltdown2",
+          "dx": -8,
+          "dy": 6
+        },
+        {
+          "name": "meltdown3",
+          "dx": -4,
+          "dy": 6
+        },
+        {
+          "name": "meltdown4",
+          "dx": 0,
+          "dy": 6
+        },
+        {
+          "name": "meltdown5",
+          "dx": 4,
+          "dy": 6
+        },
+        {
+          "name": "cyclone1",
+          "dx": 8,
+          "dy": 7
+        },
+        {
+          "name": "swarmer1",
+          "dx": 8,
+          "dy": 0
+        },
+        {
+          "name": "swarmer2",
+          "dx": 8,
+          "dy": -3
+        },
+        {
+          "name": "swarmer3",
+          "dx": 8,
+          "dy": -10
+        },
+        {
+          "name": "swarmer4",
+          "dx": 8,
+          "dy": -13
+        },
+        {
+          "name": "cyclone2",
+          "dx": -9,
+          "dy": -18
+        },
+        {
+          "name": "cyclone3",
+          "dx": 3,
+          "dy": -18
+        },
+        {
+          "name": "cyclone4",
+          "dx": 6,
+          "dy": -18
+        },
+        {
+          "name": "swarmer5",
+          "dx": 8,
+          "dy": -19
+        },
+        {
+          "name": "swarmer6",
+          "dx": 2,
+          "dy": 0
+        },
+        {
+          "name": "swarmer7",
+          "dx": -13,
+          "dy": 7
+        },
+        {
+          "name": "swarmer8",
+          "dx": -11,
+          "dy": 7
+        }
+      ]
+    }
+  ]
+}

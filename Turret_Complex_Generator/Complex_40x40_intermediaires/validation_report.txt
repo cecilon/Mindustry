@@ -1,0 +1,10 @@
+{
+  "nb_tourelles": 49,
+  "nb_tourelles_anti_air": 46,
+  "nb_infra": 582,
+  "surface_blocs": 1600,
+  "bfs_ammo_connected": "39/39",
+  "side_bus_mode": true,
+  "nb_processeurs_overflow": 1,
+  "nb_processeurs_overrange": 1
+}

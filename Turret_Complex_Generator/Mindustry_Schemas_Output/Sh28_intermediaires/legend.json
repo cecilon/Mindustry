@@ -1,0 +1,221 @@
+{
+  "A": {
+    "id": "surge-wall-large",
+    "width": 2,
+    "height": 2,
+    "rotation": 0
+  },
+  "B": {
+    "id": "titanium-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 3
+  },
+  "C": {
+    "id": "titanium-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 2
+  },
+  "D": {
+    "id": "bridge-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 2
+  },
+  "E": {
+    "id": "battery",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "F": {
+    "id": "meltdown",
+    "width": 4,
+    "height": 4,
+    "rotation": 0
+  },
+  "G": {
+    "id": "cyclone",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "H": {
+    "id": "titanium-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "I": {
+    "id": "power-node",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "J": {
+    "id": "liquid-router",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "K": {
+    "id": "bridge-conduit",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "L": {
+    "id": "plated-conduit",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "M": {
+    "id": "plated-conduit",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "N": {
+    "id": "foreshadow",
+    "width": 4,
+    "height": 4,
+    "rotation": 0
+  },
+  "O": {
+    "id": "lancer",
+    "width": 2,
+    "height": 2,
+    "rotation": 0
+  },
+  "P": {
+    "id": "mend-projector",
+    "width": 2,
+    "height": 2,
+    "rotation": 0
+  },
+  "Q": {
+    "id": "swarmer",
+    "width": 2,
+    "height": 2,
+    "rotation": 0
+  },
+  "R": {
+    "id": "sorter",
+    "width": 1,
+    "height": 1,
+    "rotation": 2,
+    "config": "surge_alloy"
+  },
+  "S": {
+    "id": "overflow-gate",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "T": {
+    "id": "overdrive-dome",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "U": {
+    "id": "liquid-router",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "V": {
+    "id": "force-projector",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "W": {
+    "id": "tsunami",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "X": {
+    "id": "unloader",
+    "width": 1,
+    "height": 1,
+    "rotation": 2,
+    "config": "plastanium"
+  },
+  "Y": {
+    "id": "vault",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "Z": {
+    "id": "mass-driver",
+    "width": 3,
+    "height": 3,
+    "rotation": 3
+  },
+  "a": {
+    "id": "liquid-tank",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "b": {
+    "id": "unloader",
+    "width": 1,
+    "height": 1,
+    "rotation": 2,
+    "config": "surge_alloy"
+  },
+  "c": {
+    "id": "underflow-gate",
+    "width": 1,
+    "height": 1,
+    "rotation": 2
+  },
+  "d": {
+    "id": "mass-driver",
+    "width": 3,
+    "height": 3,
+    "rotation": 1
+  },
+  "e": {
+    "id": "surge-wall",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "f": {
+    "id": "bridge-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "g": {
+    "id": "overflow-gate",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "h": {
+    "id": "bridge-conduit",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "i": {
+    "id": "titanium-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "j": {
+    "id": "bridge-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  }
+}

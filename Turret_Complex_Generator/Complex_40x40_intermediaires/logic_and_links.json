@@ -1,0 +1,433 @@
+{
+  "side_bus_mode": true,
+  "has_mass_driver": true,
+  "fabricable_processors": [
+    "micro-processor",
+    "logic-processor",
+    "hyper-processor"
+  ],
+  "explicit_bridge_links": [
+    {
+      "id": "bridge-conduit",
+      "rotation": 1,
+      "from_xy": [
+        7,
+        39
+      ],
+      "to_xy": [
+        7,
+        36
+      ]
+    },
+    {
+      "id": "bridge-conduit",
+      "rotation": 1,
+      "from_xy": [
+        7,
+        32
+      ],
+      "to_xy": [
+        7,
+        30
+      ]
+    },
+    {
+      "id": "bridge-conduit",
+      "rotation": 1,
+      "from_xy": [
+        7,
+        25
+      ],
+      "to_xy": [
+        7,
+        21
+      ]
+    },
+    {
+      "id": "bridge-conduit",
+      "rotation": 1,
+      "from_xy": [
+        7,
+        21
+      ],
+      "to_xy": [
+        7,
+        18
+      ]
+    },
+    {
+      "id": "bridge-conduit",
+      "rotation": 1,
+      "from_xy": [
+        7,
+        13
+      ],
+      "to_xy": [
+        7,
+        11
+      ]
+    },
+    {
+      "id": "bridge-conduit",
+      "rotation": 1,
+      "from_xy": [
+        7,
+        10
+      ],
+      "to_xy": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "phase-conveyor",
+      "rotation": 1,
+      "from_xy": [
+        34,
+        29
+      ],
+      "to_xy": [
+        34,
+        28
+      ]
+    },
+    {
+      "id": "phase-conveyor",
+      "rotation": 1,
+      "from_xy": [
+        34,
+        28
+      ],
+      "to_xy": [
+        34,
+        27
+      ]
+    },
+    {
+      "id": "phase-conveyor",
+      "rotation": 1,
+      "from_xy": [
+        34,
+        27
+      ],
+      "to_xy": [
+        34,
+        26
+      ]
+    },
+    {
+      "id": "phase-conveyor",
+      "rotation": 1,
+      "from_xy": [
+        34,
+        39
+      ],
+      "to_xy": [
+        34,
+        37
+      ]
+    }
+  ],
+  "mass_driver_links": [
+    {
+      "from_label": "L1",
+      "from_xy": [
+        3,
+        2
+      ],
+      "to_xy": [
+        35,
+        34
+      ],
+      "top_row_needs_ammo": true
+    },
+    {
+      "from_label": "L2",
+      "from_xy": [
+        3,
+        14
+      ],
+      "to_xy": [
+        35,
+        22
+      ],
+      "top_row_needs_ammo": true
+    },
+    {
+      "from_label": "L3",
+      "from_xy": [
+        3,
+        25
+      ],
+      "to_xy": [
+        35,
+        13
+      ],
+      "top_row_needs_ammo": true
+    },
+    {
+      "from_label": "L4",
+      "from_xy": [
+        3,
+        32
+      ],
+      "to_xy": [
+        35,
+        3
+      ],
+      "top_row_needs_ammo": true
+    }
+  ],
+  "overflow_exporter_xy": [
+    35,
+    9
+  ],
+  "overflow_processor": {
+    "processor_id": "logic-processor",
+    "processor_xy": [
+      32,
+      18
+    ],
+    "links": [
+      {
+        "name": "bridge1",
+        "id": "phase-conveyor",
+        "xy": [
+          34,
+          37
+        ]
+      },
+      {
+        "name": "conveyor1",
+        "id": "titanium-conveyor",
+        "xy": [
+          35,
+          8
+        ]
+      }
+    ],
+    "threshold_items": 6,
+    "mlog": "sensor count bridge1 @totalItems\nop greaterThanEq open count 6\ncontrol enabled conveyor1 open 0 0 0\n"
+  },
+  "overrange_processors": [
+    {
+      "index": 1,
+      "processor_id": "logic-processor",
+      "processor_xy": [
+        24,
+        10
+      ],
+      "processor_range": 22.0,
+      "radar": {
+        "id": "foreshadow",
+        "xy": [
+          8,
+          8
+        ],
+        "range": 62.5
+      },
+      "nb_linked_turrets": 17,
+      "max_bonus_tiles": 5.0,
+      "links": [
+        {
+          "role": "radar",
+          "name": "foreshadow1",
+          "id": "foreshadow",
+          "xy": [
+            8,
+            8
+          ],
+          "range": 62.5
+        },
+        {
+          "role": "turret",
+          "name": "meltdown1",
+          "id": "meltdown",
+          "xy": [
+            7,
+            3
+          ],
+          "range": 24.375,
+          "overrange_bonus": 2.5
+        },
+        {
+          "role": "turret",
+          "name": "meltdown2",
+          "id": "meltdown",
+          "xy": [
+            15,
+            3
+          ],
+          "range": 24.375,
+          "overrange_bonus": 2.5
+        },
+        {
+          "role": "turret",
+          "name": "meltdown3",
+          "id": "meltdown",
+          "xy": [
+            19,
+            3
+          ],
+          "range": 24.375,
+          "overrange_bonus": 2.5
+        },
+        {
+          "role": "turret",
+          "name": "meltdown4",
+          "id": "meltdown",
+          "xy": [
+            23,
+            3
+          ],
+          "range": 24.375,
+          "overrange_bonus": 2.5
+        },
+        {
+          "role": "turret",
+          "name": "meltdown5",
+          "id": "meltdown",
+          "xy": [
+            27,
+            3
+          ],
+          "range": 24.375,
+          "overrange_bonus": 2.5
+        },
+        {
+          "role": "turret",
+          "name": "cyclone1",
+          "id": "cyclone",
+          "xy": [
+            31,
+            3
+          ],
+          "range": 25.0,
+          "overrange_bonus": 4.5
+        },
+        {
+          "role": "turret",
+          "name": "swarmer1",
+          "id": "swarmer",
+          "xy": [
+            32,
+            10
+          ],
+          "range": 30.0,
+          "overrange_bonus": 5.0
+        },
+        {
+          "role": "turret",
+          "name": "swarmer2",
+          "id": "swarmer",
+          "xy": [
+            32,
+            13
+          ],
+          "range": 30.0,
+          "overrange_bonus": 5.0
+        },
+        {
+          "role": "turret",
+          "name": "swarmer3",
+          "id": "swarmer",
+          "xy": [
+            32,
+            20
+          ],
+          "range": 30.0,
+          "overrange_bonus": 5.0
+        },
+        {
+          "role": "turret",
+          "name": "swarmer4",
+          "id": "swarmer",
+          "xy": [
+            32,
+            23
+          ],
+          "range": 30.0,
+          "overrange_bonus": 5.0
+        },
+        {
+          "role": "turret",
+          "name": "cyclone2",
+          "id": "cyclone",
+          "xy": [
+            14,
+            28
+          ],
+          "range": 25.0,
+          "overrange_bonus": 4.5
+        },
+        {
+          "role": "turret",
+          "name": "cyclone3",
+          "id": "cyclone",
+          "xy": [
+            26,
+            28
+          ],
+          "range": 25.0,
+          "overrange_bonus": 4.5
+        },
+        {
+          "role": "turret",
+          "name": "cyclone4",
+          "id": "cyclone",
+          "xy": [
+            29,
+            28
+          ],
+          "range": 25.0,
+          "overrange_bonus": 4.5
+        },
+        {
+          "role": "turret",
+          "name": "swarmer5",
+          "id": "swarmer",
+          "xy": [
+            32,
+            29
+          ],
+          "range": 30.0,
+          "overrange_bonus": 5.0
+        },
+        {
+          "role": "turret",
+          "name": "swarmer6",
+          "id": "swarmer",
+          "xy": [
+            26,
+            10
+          ],
+          "range": 30.0,
+          "overrange_bonus": 5.0
+        },
+        {
+          "role": "turret",
+          "name": "swarmer7",
+          "id": "swarmer",
+          "xy": [
+            11,
+            3
+          ],
+          "range": 30.0,
+          "overrange_bonus": 5.0
+        },
+        {
+          "role": "turret",
+          "name": "swarmer8",
+          "id": "swarmer",
+          "xy": [
+            13,
+            3
+          ],
+          "range": 30.0,
+          "overrange_bonus": 5.0
+        }
+      ],
+      "mlog": "radar enemy any any distance foreshadow1 1 target\njump 25 equal target null\nsensor tx target @x\nsensor ty target @y\nset i 0\ngetlink tur i\njump 22 equal tur foreshadow1\nsensor r tur @range\njump 22 lessThanEq r 0\nsensor bx tur @x\nsensor by tur @y\nop sub dx tx bx\nop sub dy ty by\nop len dist dx dy\njump 22 lessThanEq dist r\nop add rMax r 5\njump 22 greaterThan dist rMax\nsensor ct tur @controlled\nsensor sh tur @shooting\njump 21 equal ct @ctrlProcessor\njump 22 equal sh 1\ncontrol shootp tur target 1\nop add i i 1\njump 5 lessThan i @links\njump 0 always 0 0\nset i 0\ngetlink tur i\njump 35 equal tur foreshadow1\nsensor ct tur @controlled\njump 35 notEqual ct @ctrlProcessor\nsensor sh tur @shooting\njump 35 equal sh 0\nsensor bx tur @x\nsensor by tur @y\ncontrol shoot tur bx by 0\nop add i i 1\njump 26 lessThan i @links\njump 0 always 0 0\n"
+    }
+  ]
+}

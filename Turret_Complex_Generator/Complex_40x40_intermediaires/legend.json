@@ -1,0 +1,212 @@
+{
+  "A": {
+    "id": "surge-wall-large",
+    "width": 2,
+    "height": 2,
+    "rotation": 0
+  },
+  "B": {
+    "id": "battery",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "C": {
+    "id": "mass-driver",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "D": {
+    "id": "overflow-gate",
+    "width": 1,
+    "height": 1,
+    "rotation": 3
+  },
+  "E": {
+    "id": "titanium-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 2
+  },
+  "F": {
+    "id": "phase-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 2
+  },
+  "G": {
+    "id": "armored-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 3
+  },
+  "H": {
+    "id": "meltdown",
+    "width": 4,
+    "height": 4,
+    "rotation": 0
+  },
+  "I": {
+    "id": "swarmer",
+    "width": 2,
+    "height": 2,
+    "rotation": 0
+  },
+  "J": {
+    "id": "cyclone",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "K": {
+    "id": "titanium-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "L": {
+    "id": "mass-driver",
+    "width": 3,
+    "height": 3,
+    "rotation": 2
+  },
+  "M": {
+    "id": "power-node",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "N": {
+    "id": "mend-projector",
+    "width": 2,
+    "height": 2,
+    "rotation": 0
+  },
+  "O": {
+    "id": "vault",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "P": {
+    "id": "unloader",
+    "width": 1,
+    "height": 1,
+    "rotation": 3
+  },
+  "Q": {
+    "id": "junction",
+    "width": 1,
+    "height": 1,
+    "rotation": 3
+  },
+  "R": {
+    "id": "bridge-conduit",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "S": {
+    "id": "bridge-conduit",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "T": {
+    "id": "titanium-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 3
+  },
+  "U": {
+    "id": "titanium-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "V": {
+    "id": "foreshadow",
+    "width": 4,
+    "height": 4,
+    "rotation": 0
+  },
+  "W": {
+    "id": "tsunami",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "X": {
+    "id": "lancer",
+    "width": 2,
+    "height": 2,
+    "rotation": 0
+  },
+  "Y": {
+    "id": "overdrive-dome",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "Z": {
+    "id": "junction",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "a": {
+    "id": "logic-processor",
+    "width": 2,
+    "height": 2,
+    "rotation": 0
+  },
+  "b": {
+    "id": "underflow-gate",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "c": {
+    "id": "underflow-gate",
+    "width": 1,
+    "height": 1,
+    "rotation": 3
+  },
+  "d": {
+    "id": "plated-conduit",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "e": {
+    "id": "liquid-router",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "f": {
+    "id": "force-projector",
+    "width": 3,
+    "height": 3,
+    "rotation": 0
+  },
+  "g": {
+    "id": "phase-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 1
+  },
+  "h": {
+    "id": "phase-conveyor",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  },
+  "i": {
+    "id": "surge-wall",
+    "width": 1,
+    "height": 1,
+    "rotation": 0
+  }
+}

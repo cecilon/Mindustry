@@ -1,4 +1,4 @@
-# 🧠 Gemini_Intelligence_Mindustry.md — Référentiel Consolidé & Invariants (v10.0 Stable)
+# 🧠 Gemini_Intelligence_Mindustry.md — Référentiel Consolidé & Invariants (v19.0 Stable)
 
 
 Current Versions
@@ -6,48 +6,64 @@ ________________________________________________________________________________
 ____________________________________________________________________________________________________________________________________________________________________________________
 ____________________________________________________________________________________________________________________________________________________________________________________
 
-🧠 Architecture du Cerveau (v11.5 Universal)
+🧠 Architecture du Cerveau & du Pipeline (v19.0 — Side-Bus + BFS + Over-Range + Binaire .msch)
 
-• 
-Fichier : mindustry_brain.json (sauvegarde atomique sur Ctrl+C).
-• 
-Entraînement : Curriculum Learning 50/50 (Exploitation de la cible / Exploration universelle de 16x16 à 48x46).
-• 
-Stratégie de Munitions : Priorité au Graphite sur les cartes profondes pour activer l'artillerie (Ripple/Spectre) là où le Thorium/Surge échouent par manque de portée.
+• Version Cerveau : `BRAIN_VERSION = "19.0-sidebus-bfs-overrange"` (`mindustry_brain.json`, sauvegarde atomique sur `Ctrl+C`, `SIGTERM` et batterie critique `< 3 %`).
+• Entraînement Multi-Processus (`--train`) : `ProcessPoolExecutor` avec répartition 75 % cible (50 % mutation élitiste top-4 + 25 % prédiction neuronale avec recuit d'exploration `0.50 -> 0.10`) / 25 % scénarios universels (`20x20` à `60x60`, paliers de ressources variés).
+• Anti-Pollution Neuronale : La première visite d'un scénario universel évalue la baseline propre (`exploration = 0.0`) sans polluer `neural_policy` ; seuls les vrais records mettent à jour les poids (EMA bornée pour `ammo_synergy`, mutation log-uniforme symétrique pour `turret_weights`).
+• Convergence Réelle : Combinaison de la couverture d'exploration (`target_evals`) et de la stabilité réelle sur plateau (`stagnation_evals`).
+• Architecture Side-Bus Latérale (`_construire_bandes_laterales`) :
+  - Bande Gauche (`cols 2..7`) : `Mass Drivers` émetteurs `L1..LK`, `Vaults` tampons + motif Zigzag face-à-face (`unloader -> convoyeurs -> détour col 7`) conservé même sans `mass-driver`, et colonne liquide `col 7` sautant les croisements par `bridge-conduit` explicites.
+  - Bande Droite (`cols W-6..W-3`) : `R1`, patch `Q1` (7 batteries + sortie `R1` + vanne `R2`), `R2` exportateur de surplus, `R3..RM` et `Vaults` avec chaînes `Q2` et `Q3`, pont témoin d'entrée bas-droite.
+  - Mode Compact de secours conservé pour les petites grilles (`< 26x20` ou sans stockage/`mass-driver`).
+• Logique Embarquée & Conditionnement Strict aux Ressources :
+  - Processeur de trop-plein : mesure `@totalItems` sur le pont témoin (`bridge1 >= 6`) pour ouvrir la vanne (`conveyor1`) vers `R2` ou la sortie murale.
+  - Processeurs Over-Range Targeting (`_placer_processeurs_overrange`) : 1 à 3 processeurs pilotant les tourelles balistiques au-delà de leur portée d'acquisition via le radar maître Air+Sol de portée nord maximale (`foreshadow` en priorité, sinon `cyclone`), puis rendant automatiquement la main au tir auto natif quand `dist <= @range`.
+  - Tous les processeurs sont strictement filtrés par les ressources passées en paramètre (`micro-processor`: Cu/Pb/Si ; `logic-processor`: Pb/Gr/Th/Si ; `hyper-processor`: Pb/Th/Si/Surge + `liquids` + contact physique obligatoire avec un couloir liquide).
+• Pipeline Automatisé 3 Étapes (`Gen_Turret_Complex.py`) :
+  1. `turret_complex.py` : génère `schema.txt`, `legend.json`, `ammo_report.json`, `logic_and_links.json`, `processor_overflow.mlog`, `processor_overrange_N.mlog` et les rapports.
+  2. `ascii_to_tiles.py` : convertit la grille en `tiles_input.json` (compatible `msch-generate`), relie les `explicit_bridge_links` et produit `msch_patch.json` (ancres Mindustry exactes + vecteurs relatifs `dx, dy`).
+  3. `write_msch.mjs` : compile le `.msch` de base via `msch-generate`, puis injecte en binaire (`zlib` + `TypeIO 7` Point2 et `TypeIO 14` `LogicBlock.compress`) tous les liens `Mass Driver`, ponts explicites et processeurs `.mlog`, avec auto-vérification binaire immédiate.
 
 📜 Historique des Choix Critiques
 
-• 
-Abandon de la v9.6 : Trop de batteries inutiles et de zones mortes.
-• 
-Choix v11.5 : Passage au pilotage par "Génome" (profil de travées, paires de munitions, mode de pavage) pour éviter les minimums locaux des règles fixes.
-• 
-Orchestration : Gen_Turret_Complex.py gère désormais le pipeline complet de l'entraînement jusqu'à la compilation du .msch.
-
-
+• Abandon de la v9.6 : Trop de batteries inutiles et de zones mortes.
+• Choix v11.5 : Passage au pilotage par « Génome » (`ammo_pair`, `pas_travees`, `gene_taille`, `gene_ammo`, `turret_weights`) pour éviter les minimums locaux.
+• Choix v18.0 : Bascule vers l'architecture Side-Bus Latérale (`Mass Drivers` croisés + `Vaults` Zigzag + processeur de trop-plein) et évaluation par vérificateur BFS réel de connectivité munitions (`ratio_bfs ** 2`).
+• Choix v19.0 : Ajout du tir anticipé hors-portée (Over-Range Targeting `.mlog`) avec retour au tir auto natif, conditionnement strict de tous les processeurs aux ressources + liquide pour `hyper-processor`, `explicit_bridge_links` pour la colonne liquide `7`/`Q3`, et encodage binaire natif `.msch` dans `write_msch.mjs`.
 
 Le Code d'Honneur (Axiomes Inviolables)
 
-Ce document définit les lois physiques fondamentales auxquelles tout complexe doit se conformer. Un schéma ne respectant pas ces 7 points est considéré comme invalide.
-1. 
-Axiome 1 - Portée Cible Utile : 100% des tourelles doivent pouvoir atteindre la ligne y = -8 (centre_y + 8 <= portée). Toute tourelle hors de portée est remplacée par une structure offensive plus adaptée.
-2. 
-Axiome 2 - Alimentation Réelle : Tout bloc doit être en contact physique avec son couloir de ressources (Munition/Liquide) ou dans le rayon laser d'un réseau électrique connexe.
-3. 
-Axiome 3 - Intégrité des Ponts : Les sauts de pont doivent fonctionner par paires exactes. Zéro croisement entre les réseaux de munitions et de liquides.
-4. 
-Axiome 4 - Quotas de Composition : Anti-Air ≥ 15%. Parallax entre 1% et 10%. Foreshadow entre 1% et 5%.
-5. 
-Axiome 5 - Survie et Autonomie : Enceinte de murs étanche. Soin couvrant 100% de la surface. Boucliers protégeant ≥ 85% des tourelles. Autonomie batterie 4.0s - 5.0s à l'arrière.
-6. 
-Axiome 6 - Pavage Bipartite (Anti-batterie) : Dans les travées de 4 cases entre Munitions et Liquide, les tourelles à munitions sont groupées côté Munitions, les électriques/liquides côté Liquide. Interdiction d'utiliser des batteries comme "bouche-trou" si une tourelle 1x1 est possible.
-7. 
-Axiome 7 - Fluidité Perpétuelle : Zéro congestion. Multiplexage 50/50 aux confluences. Soupape d'échappement via overflow-gate et pont rot=3 au dernier bloc de la boucle interne.
+Ce document définit les lois physiques fondamentales auxquelles tout complexe doit se conformer. Un schéma ne respectant pas ces 10 points est considéré comme invalide.
 
-Équation de Convergence (Fitness)
+1. Axiome 1 - Portée Cible Utile : 100 % des tourelles doivent couvrir la zone de tir utile (`peut_couvrir_cible`). Aucune tourelle hors de portée n'est posée au fond.
+2. Axiome 2 - Alimentation Réelle Vérifiée par BFS : 100 % des tourelles à munitions doivent être atteintes par un parcours BFS réel depuis les entrées externes / `Mass Drivers` (`bfs_ammo_connected = N/N`). Tout bloc liquide ou électrique est connecté à son réseau.
+3. Axiome 3 - Intégrité & Explicitation des Ponts : Les ponts horizontaux fonctionnent par paires exactes et tous les sauts verticaux complexes (colonne liquide `7`, chaîne `Q3`, pont témoin, vanne murale) sont encodés via `explicit_bridge_links` sans aucune rupture ni croisement parasite.
+4. Axiome 4 - Quotas & Équilibre Tactique : Couverture Anti-Air maintenue, synergie de munitions optimisée (Top 2–3 munitions cohérentes), et pompiers (`tsunami`/`wave`) couvrant 100 % du complexe dès que le liquide est disponible.
+5. Axiome 5 - Survie et Autonomie : Enceinte de murs étanche (sauf `--no-wall`). Soin (`mend-projector`/`mender`) couvrant 100 % du complexe (tourelles, infra et murs). Boucliers (`force-projector`) et accélérants (`overdrive-dome`/`overdrive-projector`) couvrant >= 90 % des tourelles. Réseau électrique en 1 seule composante connexe + batteries sur les cases résiduelles.
+6. Axiome 6 - Architecture Side-Bus & Fluidité Perpétuelle : Zéro congestion grâce aux `Vaults` en motif Zigzag face-à-face, aux `Mass Drivers` croisés homogènes (`L1 -> R_last`, ..., `LK -> R1/R3`) et à la régulation de trop-plein pilotée par processeur (ou mode compact avec échappement sur petites grilles).
+7. Axiome 7 - Respect Strict des Ressources (Processeurs Inclus) : Aucun bloc (tourelle, mur, distribution, soin, énergie ou processeur `micro`/`logic`/`hyper`) ne peut être posé si ses coûts ou capacités (`energy`, `liquids`) ne sont pas présents dans les ressources en paramètre.
+8. Axiome 8 - Adjacence Liquide Obligatoire des Blocs Refroidis : Un `hyper-processor` (ainsi que `meltdown`, `tsunami`, `wave`, `force-projector` en mode liquide) exige physiquement un couloir liquide adjacent.
+9. Axiome 9 - Over-Range Targeting Non Destructif & Retour Tir Auto : Les processeurs Over-Range n'écrasent jamais un bloc de soutien, logistique, liquide, énergie ou une tourelle >= 3x3 ; leur code `.mlog` n'envoie aucun ordre quand `dist <= @range` (tir auto natif), respecte les cibles proches déjà engagées en auto, et coupe immédiatement le tir lorsque `target == null`.
+10. Axiome 10 - Encodage Binaire `.msch` Autovérifié : Tous les `Point2` (`Mass Drivers`, ponts explicites) et tous les `LogicBlock.compress` (`.mlog` + liens relatifs) sont encodés dans le `.msch` final et vérifiés par décompression immédiate.
 
-Le réseau de neurones cherche à maximiser le score suivant :
-Fitness = (DPS_effectif_soutenu * Facteur_Approvisionnement) - (Pénalité_Surface_Inutile)
+Équation de Convergence (Fitness v19)
+
+Le moteur d'optimisation cherche à maximiser :
+`Fitness = (DPS_effectif_soutenu * ratio_bfs^2) - min(nb_batteries_1x1 * 35, 0.25 * DPS_effectif_soutenu) - (cases_vides_int * 150)`
+où `DPS_effectif_soutenu` intègre le multiplicateur d'`overdrive`, le boost liquide (`x1.20`), le potentiel tactique, le bonus positionnel AOE avant et la profondeur effective de Kill-Zone.
+
+---
+
+## Nouveaux Invariants Consolidés (v18–v19 : `[INV-26]` à `[INV-31]`)
+
+* **[INV-26] Architecture Side-Bus Latérale & Couplage Mass Drivers Croisés :** Sur les grilles `largeur_utile >= 22` et `hauteur_utile >= 16` avec `mass-driver` ou stockage, les tampons (`Vaults` + Zigzag) et `Mass Drivers` (`L1..LK` à gauche, `R1`/`Q1`/`R2`/`R3..RM` à droite) sont déportés sur les bandes latérales. Si la 1re ligne ne consomme aucune munition solide (`top_row_needs_ammo == False`), `LK` est redirigé vers `R3` au lieu de `R1`.
+* **[INV-27] Vérification Logistique BFS Réelle :** Toute évaluation exécute `_verifier_flux_bfs` sur la grille finale pour vérifier que 100 % des tourelles à munitions touchent un bloc logistique connecté aux entrées externes / `Mass Drivers`.
+* **[INV-28] Régulation de Trop-Plein Conditionnée aux Ressources :** Le processeur de trop-plein (`bridge1 @totalItems >= 6 -> conveyor1`) choisit le plus compact parmi les processeurs fabricables couvrant la distance requise. Si seul `micro-processor` (portée 10) est fabricable sans `mass-driver`, la vanne murale est rapprochée du pont témoin. Si aucun processeur n'est fabricable, 0 processeur n'est posé.
+* **[INV-29] Processeurs Over-Range Targeting & Radar Maître Air+Sol :** Jusqu'à 2 processeurs (3 si `micro-processor` seul sur grille >= 34) sont placés sans détruire de bloc critique ni de tourelle >= 3x3. Chaque processeur lie la tourelle Air+Sol de portée nord maximale comme radar maître et génère un `.mlog` valide avec tir anticipé `control shootp`, retour au tir auto natif (`dist <= @range`) et boucle `clear_loop` à vide.
+* **[INV-30] Contrainte Liquide Stricte de l'`hyper-processor` :** Un `hyper-processor` n'est jamais posé sans `liquids` dans les capacités et jamais sur une ligne qui ne touche pas physiquement un couloir liquide (`_processeur_compatible_case`).
+* **[INV-31] Encodage Binaire `.msch` Intégral & Ponts Explicites :** `turret_complex.py` exporte `explicit_bridge_links`, `mass_driver_links` et tous les processeurs dans `logic_and_links.json` ; `ascii_to_tiles.py` génère `msch_patch.json` en coordonnées Mindustry exactes ; `write_msch.mjs` injecte les `TypeIO 7` (`Point2`) et `TypeIO 14` (`LogicBlock.compress`) puis les relit pour contrôle binaire.
+
 
 
 

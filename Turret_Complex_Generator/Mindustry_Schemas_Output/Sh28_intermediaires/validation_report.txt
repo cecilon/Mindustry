@@ -1,0 +1,6 @@
+{
+  "nb_tourelles": 65,
+  "nb_tourelles_anti_air": 59,
+  "nb_infra": 557,
+  "surface_blocs": 1596
+}

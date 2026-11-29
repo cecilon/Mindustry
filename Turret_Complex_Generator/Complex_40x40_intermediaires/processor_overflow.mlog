@@ -1,0 +1,3 @@
+sensor count bridge1 @totalItems
+op greaterThanEq open count 6
+control enabled conveyor1 open 0 0 0

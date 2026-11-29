@@ -3,10 +3,58 @@ ________________________________________________________________________________
 ____________________________________________________________________________________________________________________________________________________________________________________
 ____________________________________________________________________________________________________________________________________________________________________________________
 
+🚀 v19.0 — Over-Range Targeting (.mlog), Encodage Binaire .msch Complet & Conditionnement Strict des Processeurs
+
+1. Module « Over-Range Targeting » (Tir Anticipé Hors-Portée + Retour Tir Auto Natif)
+   • Exploitation de la portée balistique réelle (speed × lifetime > range) sur les tourelles éligibles (`TOURELLES_OVERRANGE_BONUS`) : `swarmer` (+5.0), `cyclone` (+4.5), `spectre` (+4.0), `salvo`/`scatter` (+3.5), `duo` (+3.0), `meltdown` (+2.5 pour pré-orientation).
+   • Placement non destructif (`_placer_processeurs_overrange`) de 1 à 3 processeurs dédiés : n'écrase jamais les blocs de soin, logistiques, liquides, énergétiques, pompiers (`tsunami`/`wave`) ni aucune tourelle >= 3x3.
+   • Sélection automatique du radar maître Air + Sol ayant la portée nord maximale dans le rayon du processeur (`foreshadow` en priorité, sinon `cyclone`, etc.).
+   • Logique `.mlog` générée automatiquement (`processor_overrange_N.mlog`) avec résolution exacte des labels (`_compiler_mlog_labels`) :
+     - Si `dist <= @range` : aucune commande envoyée → la tourelle conserve son tir automatique natif.
+     - Si `r < dist <= r + bonus` : vérifie que la tourelle ne tire pas déjà en auto sur une cible plus proche (`@controlled != @ctrlProcessor && @shooting == 1`), filtre `@flying` pour les `scatter` air-uniquement, puis commande `control shootp tur target 1` (anticipation de trajectoire).
+     - Si `target == null` : boucle de nettoyage (`clear_loop`) coupant immédiatement le tir des tourelles encore sous contrôle processeur (`control shoot tur bx by 0`) pour zéro gaspillage de munitions.
+
+2. Conditionnement Strict de Tous les Processeurs aux Ressources Passées en Paramètre
+   • Tous les processeurs (trop-plein et Over-Range) sont filtrés en Phase 1 via `fabricable(bloc, ens_mat, ens_cap)` :
+     - `micro-processor` (1x1, portée 10) : `copper`, `lead`, `silicon`. S'il est le seul fabricable sans `mass-driver`, la vanne murale de trop-plein est rapprochée du pont témoin pour rester à portée <= 10.
+     - `logic-processor` (2x2, portée 22) : `lead`, `graphite`, `thorium`, `silicon` (privilégié par défaut pour l'Over-Range, sans cryofluide).
+     - `hyper-processor` (3x3, portée 42) : `lead`, `thorium`, `silicon`, `surge-alloy` + capacité `liquids` + contrainte physique d'adjacence directe à un couloir liquide (`_processeur_compatible_case`).
+     - Si `silicon` est absent : 0 processeur posé, complexe 100 % fonctionnel sans logique.
+
+3. Encodage Binaire Complet du Pipeline `.msch` (`turret_complex.py` -> `ascii_to_tiles.py` -> `write_msch.mjs` -> `Gen_Turret_Complex.py`)
+   • `turret_complex.py` exporte `logic_and_links.json` contenant `explicit_bridge_links`, `mass_driver_links`, `overflow_processor`, `overrange_processors` et `fabricable_processors`.
+   • Correction du chaînage vertical des `bridge-conduit` en colonne 7 (atterrissage garanti sur `bridge-conduit` + garde anti-séquence >= 4 obstacles sur les détours zigzag) et de la chaîne `Q3` en colonne droite.
+   • `ascii_to_tiles.py` résout les ancres exactes Mindustry (`mx = x + (w - 1) // 2`, `my = (H - 1) - (y + h // 2)`), traite en priorité `explicit_bridge_links` et génère `msch_patch.json` sans rompre le schéma JSON de `msch-generate`.
+   • `write_msch.mjs` intègre un parseur/sérialiseur binaire `.msch` v1 natif (`zlib` + `TypeIO 0..23`) injectant :
+     - Les liens `Mass Driver` et ponts explicites en `TypeIO` type `7` (`Point2`).
+     - Les processeurs (trop-plein + Over-Range) en `TypeIO` type `14` (`byte[]` au format `LogicBlock.compress` version 1 : code UTF-8 `.mlog` + liste des liens relatifs `dx, dy`).
+     - Une auto-vérification binaire immédiate par relecture et décompression complète du `.msch` écrit.
+   • `Gen_Turret_Complex.py` transmet automatiquement `logic_and_links.json` à `ascii_to_tiles.py` et `msch_patch.json` à `write_msch.mjs`.
+
+🚀 v18.0 — Architecture Side-Bus Latérale, Mass Drivers, Zigzag & Vérificateur BFS Réel
+
+1. Architecture Latérale Dynamique (`_construire_bandes_laterales`)
+   • Activée dès que la zone utile offre >= 22 colonnes et >= 16 lignes avec `mass-driver`, `vault` ou `container` (mode compact de secours conservé pour les petites grilles comme 24x24).
+   • Bande Gauche (cols 2..7) : `Mass Drivers` émetteurs `L1..LK`, `Vaults` tampons + motif Zigzag face-à-face (`unloader -> convoyeurs -> détour col 7`) garantissant fluidité et stockage même sans `mass-driver`, et colonne liquide verticale en col 7 avec sauts par `bridge-conduit`.
+   • Bande Droite (cols W-6..W-3) : `R1` haut-droite, patch `Q1` (7 batteries + sortie `R1` + vanne `R2`), `R2` exportateur de trop-plein, `R3..RM` et `Vaults` alternés avec chaînes `Q2` (3 jonctions + underflow + 3 jonctions) et `Q3` (junction + underflow + conv + 4 bridges + conv), plus pont témoin d'entrée bas-droite.
+   • Couplage croisé homogène des `Mass Drivers` (`L1 -> R_last`, ..., `LK -> R1`, ou `R3` si la 1re ligne est 100 % énergie/liquide sans munitions solides `top_row_needs_ammo == False`).
+   • Processeur de régulation de trop-plein lisant `@totalItems` sur le pont témoin `bridge1` (>= 6 items -> active la vanne `conveyor1` vers `R2` ou la sortie murale).
+
+2. Vérificateur BFS Réel & Moteur d'Apprentissage Anti-Pollution (`BRAIN_VERSION = "19.0-sidebus-bfs-overrange"`)
+   • Vérification BFS réelle (`_verifier_flux_bfs`) depuis les entrées externes / `Mass Drivers` jusqu'à chaque tourelle consommant des munitions (`ratio_bfs ** 2` dans la fitness).
+   • Entraînement multi-processus (`ProcessPoolExecutor`) : 75 % cible (50 % mutation élitiste top-4 + 25 % politique neuronale avec recuit d'exploration `0.50 -> 0.10`) / 25 % universel (baseline propre `exploration = 0.0` en 1re visite pour zéro pollution de la politique).
+   • Mutation log-uniforme symétrique des poids de tourelles (zéro dérive), EMA bornée pour `ammo_synergy`, convergence réelle combinant couverture d'exploration et stabilité de plateau (`target_evals` + `stagnation_evals`), sauvegarde atomique sur `Ctrl+C`, `SIGTERM` et batterie critique (< 3 %).
 
 
 
-Architecture du Moteur d'Apprentissage
+
+Previous Changes
+____________________________________________________________________________________________________________________________________________________________________________________
+____________________________________________________________________________________________________________________________________________________________________________________
+____________________________________________________________________________________________________________________________________________________________________________________
+
+
+Architecture du Moteur d'Apprentissage (v11.5)
 
 Le fichier mindustry_brain.json assure la continuité de l'intelligence entre chaque exécution.
 
@@ -24,14 +72,6 @@ L'apprentissage suit un cycle de Curriculum Learning 50/50 :
 Exploitation (Épisodes Impairs) : Optimisation agressive de la commande en cours pour générer le meilleur .msch possible.
 2. 
 Exploration (Épisodes Pairs) : Tirage de scénarios aléatoires (tailles de 16x16 à 48x46, ressources variables) pour que le réseau apprenne à réagir à n'importe quelle contrainte (ex: absence de Thorium ou de Liquide).
-
-
-
-
-Previous Changes
-____________________________________________________________________________________________________________________________________________________________________________________
-____________________________________________________________________________________________________________________________________________________________________________________
-____________________________________________________________________________________________________________________________________________________________________________________
 
 
 🔍 Point 1 — Analyse complète du placement de chacune des tourelles dans Sh20.msch (et pourquoi certaines étaient mal placées !)
@@ -83,7 +123,7 @@ En inspectant ligne par ligne ton schema.txt de Sh20.msch (39x39), j'ai trouvé 
 	• Tu as demandé : "Un minimum de tourelles de protection doivent protéger toutes les infrastructures du complexe, tourelles et murs compris."
 	• Dans placer_soin_minimal_avant (renommé/étendu en couverture globale), cibles_murs inclut désormais 100 % des cases du complexe (x, y) pour 0 <= x < largeur et 0 <= y < hauteur (murs + tourelles + infrastructures) !
 	• L'algorithme glouton par couverture d'ensemble (Set Cover) place le nombre minimum absolu de mend-projector (portée boostée 16.25, couvrant chacun un disque de 32.5 cases de diamètre !) ou mender (8.5) à l'intérieur du complexe pour que 100 % des cases (murs, tourelles et infrastructures) soient dans le rayon d'au moins un projecteur de soin !
-	• (Sur une grille 39x39, avec un rayon de 16.25 cases, seulement 4 mend-projector placés aux 4 quadrants intérieur	s suffisent à couvrir 100 % des 1 521 cases du complexe, murs et tourelles compris !).
+	• (Sur une grille 39x39, avec un rayon de 16.25 cases, seulement 4 mend-projector placés aux 4 quadrants intérieurs suffisent à couvrir 100 % des 1 521 cases du complexe, murs et tourelles compris !).
 3. Correction de la Connexion du Réservoir de Liquide (liquid-tank / liquid-container) à la Chaîne de Liquide (Point 3) :
 	• Pourquoi le liquid-tank (Z) en (22..24, 21..23) n'était pas connecté à la chaîne de liquide dans Sh20.msch ?
 		• Regarde le schema.txt de Sh20.msch aux lignes y = 20..25 :

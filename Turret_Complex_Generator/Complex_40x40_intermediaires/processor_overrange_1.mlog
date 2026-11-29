@@ -1,0 +1,38 @@
+radar enemy any any distance foreshadow1 1 target
+jump 25 equal target null
+sensor tx target @x
+sensor ty target @y
+set i 0
+getlink tur i
+jump 22 equal tur foreshadow1
+sensor r tur @range
+jump 22 lessThanEq r 0
+sensor bx tur @x
+sensor by tur @y
+op sub dx tx bx
+op sub dy ty by
+op len dist dx dy
+jump 22 lessThanEq dist r
+op add rMax r 5
+jump 22 greaterThan dist rMax
+sensor ct tur @controlled
+sensor sh tur @shooting
+jump 21 equal ct @ctrlProcessor
+jump 22 equal sh 1
+control shootp tur target 1
+op add i i 1
+jump 5 lessThan i @links
+jump 0 always 0 0
+set i 0
+getlink tur i
+jump 35 equal tur foreshadow1
+sensor ct tur @controlled
+jump 35 notEqual ct @ctrlProcessor
+sensor sh tur @shooting
+jump 35 equal sh 0
+sensor bx tur @x
+sensor by tur @y
+control shoot tur bx by 0
+op add i i 1
+jump 26 lessThan i @links
+jump 0 always 0 0

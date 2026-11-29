@@ -1,512 +1,667 @@
 {
-  "_meta": {
-    "source": "Mindustry v7 official block stats (1 tile = 8 world units).",
-    "units": "range and range_phase_boost in tiles."
-  },
   "turrets_offense": {
     "duo": {
       "name_fr": "Duo",
-      "dps": 27,
-      "ammo_type": "copper",
-      "rate": 3,
-      "range": 20.0,
-      "ammo_dps": { "copper": 27, "graphite": 36, "silicon": 36 },
-      "cost_copper": 35,
       "width": 1,
       "height": 1,
-      "energy_consume": 0,
+      "range": 20.0,
+      "rate": 3.0,
+      "dps": 36,
+      "ammo_type": "copper",
+      "ammo_dps": {
+        "copper": 27,
+        "graphite": 36,
+        "silicon": 36
+      },
+      "cost_copper": 35,
       "targets_air": true,
       "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
     "scatter": {
       "name_fr": "Eparpilleur",
-      "dps": 90,
-      "ammo_type": "lead",
-      "rate": 6.6,
-      "range": 22.5,
-      "ammo_dps": { "scrap": 45, "lead": 65, "metaglass": 90 },
-      "cost_copper": 85,
-      "cost_lead": 45,
       "width": 2,
       "height": 2,
-      "energy_consume": 0,
+      "range": 22.5,
+      "rate": 6.6,
+      "dps": 90,
+      "ammo_type": "lead",
+      "ammo_dps": {
+        "scrap": 45,
+        "lead": 65,
+        "metaglass": 90
+      },
+      "cost_copper": 85,
+      "cost_lead": 45,
       "targets_air": true,
       "targets_ground": false,
-      "boosters": ["water", "cryofluid"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
     "scorch": {
-      "name_fr": "Brulure",
-      "dps": 170,
-      "ammo_type": "coal",
-      "rate": 10,
+      "name_fr": "Br\u00fbleur",
+      "width": 1,
+      "height": 1,
       "range": 7.5,
-      "ammo_dps": { "coal": 170, "pyratite": 240 },
+      "rate": 10.0,
+      "dps": 100,
+      "ammo_type": "coal",
+      "ammo_dps": {
+        "coal": 60,
+        "pyratite": 100
+      },
       "cost_copper": 25,
       "cost_graphite": 22,
-      "width": 1,
-      "height": 1,
-      "energy_consume": 0,
       "targets_air": false,
       "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
     "hail": {
-      "name_fr": "Grele",
+      "name_fr": "Gr\u00eale",
+      "width": 1,
+      "height": 1,
+      "range": 29.375,
+      "rate": 1.0,
       "dps": 33,
       "ammo_type": "graphite",
-      "rate": 1,
-      "range": 29.375,
-      "ammo_dps": { "graphite": 33, "silicon": 33, "pyratite": 45 },
+      "ammo_dps": {
+        "graphite": 33,
+        "silicon": 33,
+        "pyratite": 45
+      },
       "cost_copper": 40,
       "cost_graphite": 17,
-      "width": 1,
-      "height": 1,
-      "energy_consume": 0,
       "targets_air": false,
       "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
-    "arc": {
-      "name_fr": "Arc",
-      "dps": 35,
+    "wave": {
+      "name_fr": "Vague",
+      "width": 2,
+      "height": 2,
+      "range": 13.75,
+      "rate": 20.0,
+      "dps": 110,
       "ammo_type": "power",
-      "rate": 1.7,
-      "range": 11.25,
-      "ammo_dps": { "power": 35 },
-      "cost_copper": 50,
-      "cost_lead": 50,
-      "width": 1,
-      "height": 1,
-      "energy_consume": 198,
-      "targets_air": false,
-      "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
+      "ammo_dps": {
+        "power": 110
+      },
+      "capacites": [
+        "liquids"
+      ],
+      "cost_metaglass": 45,
+      "cost_lead": 75,
+      "cost_copper": 25,
+      "targets_air": true,
+      "targets_ground": true
     },
     "lancer": {
-      "name_fr": "Lance",
+      "name_fr": "Lancier",
+      "width": 2,
+      "height": 2,
+      "range": 20.625,
+      "rate": 0.65,
       "dps": 105,
       "ammo_type": "power",
-      "rate": 0.75,
-      "range": 20.625,
-      "ammo_dps": { "power": 105 },
+      "ammo_dps": {
+        "power": 105
+      },
+      "energy_consume": 360,
+      "capacites": [
+        "energy"
+      ],
       "cost_copper": 60,
       "cost_lead": 70,
       "cost_silicon": 60,
       "cost_titanium": 30,
-      "width": 2,
-      "height": 2,
-      "energy_consume": 360,
       "targets_air": false,
       "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
+    },
+    "arc": {
+      "name_fr": "Arc",
+      "width": 1,
+      "height": 1,
+      "range": 11.25,
+      "rate": 1.8,
+      "dps": 90,
+      "ammo_type": "power",
+      "ammo_dps": {
+        "power": 90
+      },
+      "energy_consume": 198,
+      "capacites": [
+        "energy"
+      ],
+      "cost_copper": 50,
+      "cost_lead": 50,
+      "targets_air": false,
+      "targets_ground": true,
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
+    },
+    "parallax": {
+      "name_fr": "Parallaxe",
+      "width": 2,
+      "height": 2,
+      "range": 28.75,
+      "rate": 1.0,
+      "dps": 180,
+      "ammo_type": "power",
+      "ammo_dps": {
+        "power": 180
+      },
+      "energy_consume": 198,
+      "capacites": [
+        "energy"
+      ],
+      "cost_silicon": 120,
+      "cost_titanium": 90,
+      "cost_graphite": 30,
+      "targets_air": true,
+      "targets_ground": false
+    },
+    "swarmer": {
+      "name_fr": "Essaim",
+      "width": 2,
+      "height": 2,
+      "range": 30.0,
+      "rate": 2.0,
+      "dps": 240,
+      "ammo_type": "plastanium",
+      "ammo_dps": {
+        "thorium": 60,
+        "plastanium": 180,
+        "pyratite": 140,
+        "surge-alloy": 240
+      },
+      "cost_graphite": 35,
+      "cost_titanium": 35,
+      "cost_plastanium": 45,
+      "cost_silicon": 30,
+      "targets_air": true,
+      "targets_ground": true,
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
     "salvo": {
       "name_fr": "Salve",
-      "dps": 85,
-      "ammo_type": "copper",
-      "rate": 7.7,
+      "width": 2,
+      "height": 2,
       "range": 19.0,
-      "ammo_dps": { "copper": 85, "graphite": 155, "silicon": 115, "thorium": 225 },
+      "rate": 3.8,
+      "dps": 155,
+      "ammo_type": "copper",
+      "ammo_dps": {
+        "copper": 110,
+        "graphite": 155,
+        "silicon": 155,
+        "thorium": 215,
+        "pyratite": 180
+      },
       "cost_copper": 100,
       "cost_graphite": 80,
       "cost_titanium": 50,
-      "width": 2,
-      "height": 2,
-      "energy_consume": 0,
       "targets_air": true,
       "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
-    },
-    "ripple": {
-      "name_fr": "Ondulation",
-      "dps": 132,
-      "ammo_type": "graphite",
-      "rate": 4,
-      "range": 36.25,
-      "ammo_dps": { "graphite": 132, "silicon": 132, "plastanium": 160, "pyratite": 180 },
-      "cost_copper": 150,
-      "cost_graphite": 135,
-      "cost_titanium": 60,
-      "width": 3,
-      "height": 3,
-      "energy_consume": 0,
-      "targets_air": false,
-      "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
     "fuse": {
       "name_fr": "Fusible",
-      "dps": 340,
-      "ammo_type": "copper",
-      "rate": 1.7,
+      "width": 3,
+      "height": 3,
       "range": 11.25,
-      "ammo_dps": { "copper": 340, "titanium": 400, "thorium": 540 },
+      "rate": 1.1,
+      "dps": 225,
+      "ammo_type": "titanium",
+      "ammo_dps": {
+        "titanium": 180,
+        "thorium": 225
+      },
       "cost_copper": 225,
       "cost_graphite": 225,
       "cost_thorium": 100,
+      "targets_air": true,
+      "targets_ground": true,
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
+    },
+    "ripple": {
+      "name_fr": "Ondulation",
       "width": 3,
       "height": 3,
-      "energy_consume": 0,
-      "targets_air": true,
+      "range": 36.25,
+      "rate": 1.0,
+      "dps": 160,
+      "ammo_type": "graphite",
+      "ammo_dps": {
+        "graphite": 132,
+        "silicon": 132,
+        "plastanium": 160,
+        "pyratite": 180
+      },
+      "cost_copper": 150,
+      "cost_graphite": 135,
+      "cost_titanium": 60,
+      "targets_air": false,
       "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
-    "spectre": {
-      "name_fr": "Spectre",
-      "dps": 350,
-      "ammo_type": "thorium",
-      "rate": 8.5,
-      "range": 32.5,
-      "ammo_dps": { "graphite": 260, "thorium": 350, "pyratite": 300 },
-      "cost_copper": 900,
-      "cost_graphite": 300,
-      "cost_thorium": 250,
-      "width": 4,
-      "height": 4,
-      "energy_consume": 0,
+    "cyclone": {
+      "name_fr": "Cyclone",
+      "width": 3,
+      "height": 3,
+      "range": 25.0,
+      "rate": 7.5,
+      "dps": 260,
+      "ammo_type": "plastanium",
+      "ammo_dps": {
+        "metaglass": 120,
+        "plastanium": 190,
+        "surge-alloy": 260,
+        "blast-compound": 180
+      },
+      "cost_copper": 200,
+      "cost_titanium": 125,
+      "cost_plastanium": 80,
       "targets_air": true,
       "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
-    },
-    "meltdown": {
-      "name_fr": "Fusion",
-      "dps": 220,
-      "ammo_type": "power",
-      "rate": 1.5,
-      "range": 24.375,
-      "ammo_dps": { "power": 220 },
-      "cost_copper": 1200,
-      "cost_lead": 350,
-      "cost_graphite": 300,
-      "cost_silicon": 325,
-      "width": 4,
-      "height": 4,
-      "energy_consume": 1020,
-      "targets_air": true,
-      "targets_ground": true,
-      "boosters": ["water", "cryofluid"],
-      "capacites": ["liquids"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
     "foreshadow": {
-      "name_fr": "Presage",
+      "name_fr": "Pr\u00e9sage",
+      "width": 4,
+      "height": 4,
+      "range": 62.5,
+      "rate": 0.25,
       "dps": 500,
       "ammo_type": "surge-alloy",
-      "rate": 1,
-      "range": 62.5,
-      "ammo_dps": { "surge-alloy": 500 },
+      "ammo_dps": {
+        "surge-alloy": 500
+      },
+      "energy_consume": 600,
+      "capacites": [
+        "energy"
+      ],
       "cost_copper": 1000,
       "cost_metaglass": 600,
       "cost_surge-alloy": 300,
       "cost_plastanium": 200,
       "cost_silicon": 600,
+      "targets_air": true,
+      "targets_ground": true,
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
+    },
+    "spectre": {
+      "name_fr": "Spectre",
       "width": 4,
       "height": 4,
-      "energy_consume": 600,
+      "range": 32.5,
+      "rate": 8.5,
+      "dps": 320,
+      "ammo_type": "graphite",
+      "ammo_dps": {
+        "graphite": 260,
+        "thorium": 320,
+        "pyratite": 300
+      },
+      "cost_copper": 900,
+      "cost_graphite": 300,
+      "cost_thorium": 250,
+      "cost_plastanium": 175,
+      "cost_surge-alloy": 250,
       "targets_air": true,
       "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
-    "swarmer": {
-      "name_fr": "Essaim",
-      "dps": 180,
-      "ammo_type": "plastanium",
-      "rate": 15,
-      "range": 30.0,
-      "ammo_dps": { "thorium": 60, "pyratite": 140, "plastanium": 180, "surge-alloy": 240 },
-      "cost_graphite": 35,
-      "cost_titanium": 35,
-      "cost_silicon": 30,
-      "width": 2,
-      "height": 2,
-      "energy_consume": 0,
+    "meltdown": {
+      "name_fr": "Fusion",
+      "width": 4,
+      "height": 4,
+      "range": 24.375,
+      "rate": 1.0,
+      "dps": 220,
+      "ammo_type": "power",
+      "ammo_dps": {
+        "power": 220
+      },
+      "energy_consume": 1020,
+      "capacites": [
+        "energy",
+        "liquids"
+      ],
+      "cost_copper": 1200,
+      "cost_lead": 350,
+      "cost_graphite": 300,
+      "cost_silicon": 325,
+      "cost_surge-alloy": 325,
       "targets_air": true,
       "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
-    },
-    "cyclone": {
-      "name_fr": "Cyclone",
-      "dps": 190,
-      "ammo_type": "plastanium",
-      "rate": 2.5,
-      "range": 25.0,
-      "ammo_dps": { "metaglass": 120, "plastanium": 190, "surge-alloy": 260, "blast-compound": 180 },
-      "cost_copper": 200,
-      "cost_titanium": 125,
-      "width": 3,
-      "height": 3,
-      "energy_consume": 0,
-      "targets_air": true,
-      "targets_ground": true,
-      "boosters": ["water", "cryofluid"]
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
     "tsunami": {
       "name_fr": "Tsunami",
+      "width": 3,
+      "height": 3,
+      "range": 23.75,
+      "rate": 40.0,
       "dps": 180,
       "ammo_type": "power",
-      "rate": 3,
-      "range": 23.75,
-      "ammo_dps": { "power": 180 },
-      "cost_lead": 400,
+      "ammo_dps": {
+        "power": 180
+      },
+      "capacites": [
+        "liquids"
+      ],
       "cost_metaglass": 100,
+      "cost_lead": 400,
       "cost_titanium": 250,
       "cost_thorium": 100,
-      "width": 3,
-      "height": 3,
-      "energy_consume": 0,
       "targets_air": true,
-      "targets_ground": true,
-      "boosters": ["water", "cryofluid"],
-      "capacites": ["liquids"]
-    },
-    "wave": {
-      "name_fr": "Vague",
-      "dps": 110,
-      "ammo_type": "power",
-      "rate": 2,
-      "range": 13.75,
-      "ammo_dps": { "power": 110 },
-      "cost_lead": 75,
-      "cost_metaglass": 45,
-      "width": 2,
-      "height": 2,
-      "energy_consume": 0,
-      "targets_air": true,
-      "targets_ground": true,
-      "boosters": ["water", "cryofluid"],
-      "capacites": ["liquids"]
-    },
-    "parallax": {
-      "name_fr": "Parallaxe",
-      "dps": 180,
-      "ammo_type": "power",
-      "rate": 3,
-      "range": 28.75,
-      "ammo_dps": { "power": 180 },
-      "cost_silicon": 120,
-      "cost_titanium": 90,
-      "cost_graphite": 30,
-      "width": 2,
-      "height": 2,
-      "energy_consume": 198,
-      "targets_air": true,
-      "targets_ground": false,
-      "boosters": []
-    }
-  },
-  "turrets_protection": {
-    "mender": {
-      "name_fr": "Gardien",
-      "kind": "healer",
-      "range": 5.0,
-      "range_phase_boost": 8.5,
-      "heal_percent": 4,
-      "energy_consume": 18,
-      "width": 1,
-      "height": 1,
-      "cost_lead": 30,
-      "cost_copper": 25
-    },
-    "mend-projector": {
-      "name_fr": "Projecteur soignant",
-      "kind": "healer",
-      "range": 10.0,
-      "range_phase_boost": 16.25,
-      "heal_percent": 11,
-      "energy_consume": 90,
-      "width": 2,
-      "height": 2,
-      "cost_lead": 100,
-      "cost_titanium": 25,
-      "cost_silicon": 40
-    },
-    "force-projector": {
-      "name_fr": "Projecteur de champ de force",
-      "kind": "shield",
-      "range": 12.7,
-      "range_phase_boost": 17.7,
-      "shield_health": 750,
-      "energy_consume": 240,
-      "width": 3,
-      "height": 3,
-      "cost_lead": 100,
-      "cost_titanium": 75,
-      "cost_silicon": 125,
-      "boosters": ["water", "cryofluid"]
-    },
-    "overdrive-projector": {
-      "name_fr": "Projecteur accelerant",
-      "kind": "overdrive",
-      "range": 10.0,
-      "range_phase_boost": 16.875,
-      "speed_boost": 2.25,
-      "energy_consume": 210,
-      "width": 2,
-      "height": 2,
-      "cost_lead": 100,
-      "cost_titanium": 75,
-      "cost_silicon": 75,
-      "cost_plastanium": 30
-    },
-    "overdrive-dome": {
-      "name_fr": "Dome accelerant",
-      "kind": "overdrive",
-      "range": 10.625,
-      "range_phase_boost": 10.625,
-      "speed_boost": 2.5,
-      "energy_consume": 450,
-      "width": 3,
-      "height": 3,
-      "cost_lead": 200,
-      "cost_titanium": 130,
-      "cost_silicon": 130,
-      "cost_plastanium": 80,
-      "cost_surge-alloy": 120
+      "targets_ground": true
     }
   },
   "distribution_blocks": {
     "conveyor": {
-      "name_fr": "Convoyeur",
-      "kind": "conveyor",
-      "speed": 4.2,
       "width": 1,
       "height": 1,
+      "kind": "conveyor",
+      "speed": 4.2,
       "cost_copper": 1
     },
     "titanium-conveyor": {
-      "name_fr": "Convoyeur en titane",
-      "kind": "conveyor",
-      "speed": 11.0,
       "width": 1,
       "height": 1,
+      "kind": "conveyor",
+      "speed": 11.0,
       "cost_copper": 1,
       "cost_lead": 1,
       "cost_titanium": 1
     },
-    "plastanium-conveyor": {
-      "name_fr": "Convoyeur en plastanium",
-      "kind": "conveyor",
-      "speed": 40.0,
+    "armored-conveyor": {
       "width": 1,
       "height": 1,
+      "kind": "conveyor",
+      "speed": 11.0,
+      "cost_plastanium": 1,
+      "cost_thorium": 1,
+      "cost_metaglass": 1
+    },
+    "plastanium-conveyor": {
+      "width": 1,
+      "height": 1,
+      "kind": "conveyor",
+      "speed": 40.0,
       "cost_plastanium": 1,
       "cost_silicon": 1,
       "cost_graphite": 1
     },
-    "junction": {
-      "name_fr": "Jonction",
-      "kind": "junction",
-      "speed": 26.0,
+    "router": {
       "width": 1,
       "height": 1,
+      "kind": "router",
+      "speed": 11.0,
+      "cost_copper": 3
+    },
+    "distributor": {
+      "width": 2,
+      "height": 2,
+      "kind": "router",
+      "speed": 16.0,
+      "cost_copper": 4,
+      "cost_lead": 4
+    },
+    "junction": {
+      "width": 1,
+      "height": 1,
+      "kind": "junction",
+      "speed": 26.0,
       "cost_copper": 2
     },
     "bridge-conveyor": {
-      "name_fr": "Convoyeur pont",
+      "width": 1,
+      "height": 1,
       "kind": "bridge",
       "speed": 11.0,
       "range": 4,
-      "width": 1,
-      "height": 1,
       "cost_copper": 6,
       "cost_lead": 6
     },
     "phase-conveyor": {
-      "name_fr": "Convoyeur de phase",
-      "kind": "bridge",
-      "speed": 30.0,
-      "range": 12,
-      "energy_consume": 18,
       "width": 1,
       "height": 1,
+      "kind": "bridge",
+      "speed": 25.0,
+      "range": 12,
       "cost_phase-fabric": 5,
       "cost_silicon": 7,
       "cost_lead": 10,
       "cost_graphite": 10
     },
-    "router": {
-      "name_fr": "Routeur",
-      "kind": "router",
-      "speed": 11.0,
+    "sorter": {
       "width": 1,
       "height": 1,
-      "cost_copper": 3
-    },
-    "distributor": {
-      "name_fr": "Distributeur",
-      "kind": "router",
-      "speed": 11.0,
-      "width": 2,
-      "height": 2,
-      "cost_copper": 4,
-      "cost_lead": 4
+      "kind": "gate",
+      "speed": 20.0,
+      "cost_copper": 2,
+      "cost_lead": 2
     },
     "overflow-gate": {
-      "name_fr": "Barriere de debordement",
-      "kind": "gate",
-      "speed": 11.0,
       "width": 1,
       "height": 1,
+      "kind": "gate",
+      "speed": 20.0,
       "cost_copper": 4,
       "cost_lead": 2
     },
     "underflow-gate": {
-      "name_fr": "Barriere de refoulement",
-      "kind": "gate",
-      "speed": 11.0,
       "width": 1,
       "height": 1,
+      "kind": "gate",
+      "speed": 20.0,
       "cost_copper": 4,
       "cost_lead": 2
     },
-    "sorter": {
-      "name_fr": "Trieur",
-      "kind": "sorter",
-      "speed": 11.0,
+    "unloader": {
       "width": 1,
       "height": 1,
-      "cost_copper": 2,
-      "cost_lead": 2
-    },
-    "inverted-sorter": {
-      "name_fr": "Trieur inverse",
-      "kind": "sorter",
+      "kind": "unloader",
       "speed": 11.0,
-      "width": 1,
-      "height": 1,
-      "cost_copper": 2,
-      "cost_lead": 2
+      "cost_titanium": 25,
+      "cost_silicon": 30
     },
     "container": {
-      "name_fr": "Conteneur",
-      "kind": "storage",
-      "capacity": 300,
       "width": 2,
       "height": 2,
+      "kind": "storage",
       "cost_titanium": 100
     },
     "vault": {
-      "name_fr": "Coffre-fort",
-      "kind": "storage",
-      "capacity": 1000,
       "width": 3,
       "height": 3,
+      "kind": "storage",
       "cost_titanium": 250,
       "cost_thorium": 125
     },
-    "unloader": {
-      "name_fr": "Dechargeur",
-      "kind": "unloader",
-      "speed": 11.0,
+    "mass-driver": {
+      "width": 3,
+      "height": 3,
+      "kind": "mass_driver",
+      "range": 55.0,
+      "speed": 35.0,
+      "energy_consume": 105.0,
+      "capacites": [
+        "energy"
+      ],
+      "cost_lead": 125,
+      "cost_titanium": 125,
+      "cost_thorium": 50,
+      "cost_silicon": 75
+    }
+  },
+  "liquid_blocks": {
+    "conduit": {
       "width": 1,
       "height": 1,
-      "cost_titanium": 25,
-      "cost_silicon": 30
+      "kind": "conduit",
+      "flow": 10,
+      "cost_metaglass": 1
+    },
+    "pulse-conduit": {
+      "width": 1,
+      "height": 1,
+      "kind": "conduit",
+      "flow": 16,
+      "cost_titanium": 2,
+      "cost_metaglass": 1
+    },
+    "plated-conduit": {
+      "width": 1,
+      "height": 1,
+      "kind": "conduit",
+      "flow": 20,
+      "cost_thorium": 2,
+      "cost_metaglass": 1,
+      "cost_plastanium": 1
+    },
+    "liquid-router": {
+      "width": 1,
+      "height": 1,
+      "kind": "router",
+      "flow": 4,
+      "cost_graphite": 4,
+      "cost_metaglass": 2
+    },
+    "liquid-container": {
+      "width": 2,
+      "height": 2,
+      "kind": "storage",
+      "flow": 0,
+      "cost_titanium": 10,
+      "cost_metaglass": 15
+    },
+    "liquid-tank": {
+      "width": 3,
+      "height": 3,
+      "kind": "storage",
+      "flow": 0,
+      "cost_titanium": 30,
+      "cost_metaglass": 40
+    },
+    "bridge-conduit": {
+      "width": 1,
+      "height": 1,
+      "kind": "bridge",
+      "flow": 16,
+      "range": 4,
+      "cost_graphite": 4,
+      "cost_metaglass": 8
+    }
+  },
+  "walls": {
+    "copper-wall": {
+      "width": 1,
+      "height": 1,
+      "health": 320,
+      "cost_copper": 6
+    },
+    "copper-wall-large": {
+      "width": 2,
+      "height": 2,
+      "health": 1280,
+      "cost_copper": 24
+    },
+    "titanium-wall": {
+      "width": 1,
+      "height": 1,
+      "health": 440,
+      "cost_titanium": 6
+    },
+    "titanium-wall-large": {
+      "width": 2,
+      "height": 2,
+      "health": 1760,
+      "cost_titanium": 24
+    },
+    "plastanium-wall": {
+      "width": 1,
+      "height": 1,
+      "health": 520,
+      "cost_plastanium": 5,
+      "cost_metaglass": 2
+    },
+    "plastanium-wall-large": {
+      "width": 2,
+      "height": 2,
+      "health": 2080,
+      "cost_plastanium": 20,
+      "cost_metaglass": 8
+    },
+    "thorium-wall": {
+      "width": 1,
+      "height": 1,
+      "health": 800,
+      "cost_thorium": 6
+    },
+    "thorium-wall-large": {
+      "width": 2,
+      "height": 2,
+      "health": 3200,
+      "cost_thorium": 24
+    },
+    "surge-wall": {
+      "width": 1,
+      "height": 1,
+      "health": 920,
+      "cost_surge-alloy": 6
+    },
+    "surge-wall-large": {
+      "width": 2,
+      "height": 2,
+      "health": 3680,
+      "cost_surge-alloy": 24
     }
   },
   "energy_sources": {
     "power-node": {
-      "name_fr": "Noeud d'energie",
       "role": "node",
       "laser_links": 10,
       "laser_range": 6.0,
@@ -516,7 +671,6 @@
       "cost_lead": 3
     },
     "power-node-large": {
-      "name_fr": "Grand noeud d'energie",
       "role": "node",
       "laser_links": 15,
       "laser_range": 15.0,
@@ -527,7 +681,6 @@
       "cost_silicon": 3
     },
     "surge-tower": {
-      "name_fr": "Tour de surtension",
       "role": "node",
       "laser_links": 2,
       "laser_range": 30.0,
@@ -539,7 +692,6 @@
       "cost_surge-alloy": 15
     },
     "battery": {
-      "name_fr": "Batterie",
       "role": "battery",
       "stored": 4000,
       "width": 1,
@@ -548,7 +700,6 @@
       "cost_lead": 20
     },
     "battery-large": {
-      "name_fr": "Grande batterie",
       "role": "battery",
       "stored": 50000,
       "width": 3,
@@ -558,183 +709,67 @@
       "cost_silicon": 30
     }
   },
-
-    "liquid_blocks": {
-    "conduit": {
-      "name_fr": "Conduit",
-      "kind": "conduit",
-      "flow": 10.0,
+  "turrets_protection": {
+    "mender": {
       "width": 1,
       "height": 1,
-      "cost_metaglass": 1
-    },
-    "pulse-conduit": {
-      "name_fr": "Conduit a impulsion",
-      "kind": "conduit",
-      "flow": 16.0,
-      "width": 1,
-      "height": 1,
-      "cost_titanium": 2,
-      "cost_metaglass": 1
-    },
-    "plated-conduit": {
-      "name_fr": "Conduit blinde",
-      "kind": "conduit",
-      "flow": 24.0,
-      "width": 1,
-      "height": 1,
-      "cost_thorium": 2,
-      "cost_metaglass": 1,
-      "cost_plastanium": 1
-    },
-    "liquid-router": {
-      "name_fr": "Routeur de liquide",
-      "kind": "router",
-      "flow": 4.0,
-      "width": 1,
-      "height": 1,
-      "cost_graphite": 4,
-      "cost_metaglass": 2
-    },
-    "liquid-junction": {
-      "name_fr": "Jonction de liquide",
-      "kind": "junction",
-      "flow": 20.0,
-      "width": 1,
-      "height": 1,
-      "cost_graphite": 4,
-      "cost_metaglass": 8
-    },
-    "bridge-conduit": {
-      "name_fr": "Pont conduit",
-      "kind": "bridge",
-      "flow": 4.0,
-      "range": 4,
-      "width": 1,
-      "height": 1,
-      "cost_graphite": 4,
-      "cost_metaglass": 8
-    },
-    "phase-conduit": {
-      "name_fr": "Conduit de phase",
-      "kind": "bridge",
-      "flow": 30.0,
-      "range": 12,
+      "kind": "healer",
+      "range": 8.5,
       "energy_consume": 18,
-      "width": 1,
-      "height": 1,
-      "cost_phase-fabric": 5,
-      "cost_silicon": 7,
-      "cost_metaglass": 20,
-      "cost_titanium": 10
+      "cost_lead": 30,
+      "cost_copper": 25
     },
-    "liquid-container": {
-      "name_fr": "Conteneur de liquide",
-      "kind": "storage",
-      "flow": 0.0,
-      "capacity": 700,
+    "mend-projector": {
       "width": 2,
       "height": 2,
-      "cost_titanium": 10,
-      "cost_metaglass": 15
+      "kind": "healer",
+      "range": 16.25,
+      "energy_consume": 90,
+      "cost_lead": 100,
+      "cost_titanium": 25,
+      "cost_silicon": 40
     },
-    "liquid-tank": {
-      "name_fr": "Reservoir de liquide",
-      "kind": "storage",
-      "flow": 0.0,
-      "capacity": 1800,
+    "force-projector": {
       "width": 3,
       "height": 3,
-      "cost_titanium": 30,
-      "cost_metaglass": 40
-    }
-  },
-  "walls": {
-    "copper-wall": {
-      "name_fr": "Mur en cuivre",
-      "health": 320,
-      "width": 1,
-      "height": 1,
-      "cost_copper": 6
+      "kind": "shield",
+      "range": 12.7,
+      "range_phase_boost": 17.7,
+      "energy_consume": 240,
+      "cost_lead": 100,
+      "cost_titanium": 75,
+      "cost_silicon": 125,
+      "boosters": [
+        "water",
+        "cryofluid"
+      ]
     },
-    "copper-wall-large": {
-      "name_fr": "Grand mur en cuivre",
-      "health": 1280,
+    "overdrive-projector": {
       "width": 2,
       "height": 2,
-      "cost_copper": 24
+      "kind": "overdrive",
+      "range": 10.0,
+      "range_phase_boost": 16.875,
+      "speed_boost": 2.25,
+      "energy_consume": 210,
+      "cost_lead": 100,
+      "cost_titanium": 75,
+      "cost_silicon": 75,
+      "cost_plastanium": 30
     },
-    "titanium-wall": {
-      "name_fr": "Mur en titane",
-      "health": 440,
-      "width": 1,
-      "height": 1,
-      "cost_titanium": 6
-    },
-    "titanium-wall-large": {
-      "name_fr": "Grand mur en titane",
-      "health": 1760,
-      "width": 2,
-      "height": 2,
-      "cost_titanium": 24
-    },
-    "plastanium-wall": {
-      "name_fr": "Mur en plastanium",
-      "health": 520,
-      "width": 1,
-      "height": 1,
-      "cost_plastanium": 5,
-      "cost_metaglass": 2
-    },
-    "plastanium-wall-large": {
-      "name_fr": "Grand mur en plastanium",
-      "health": 2080,
-      "width": 2,
-      "height": 2,
-      "cost_plastanium": 20,
-      "cost_metaglass": 8
-    },
-    "thorium-wall": {
-      "name_fr": "Mur en thorium",
-      "health": 800,
-      "width": 1,
-      "height": 1,
-      "cost_thorium": 6
-    },
-    "thorium-wall-large": {
-      "name_fr": "Grand mur en thorium",
-      "health": 3200,
-      "width": 2,
-      "height": 2,
-      "cost_thorium": 24
-    },
-    "phase-wall": {
-      "name_fr": "Mur en tissu phase",
-      "health": 600,
-      "width": 1,
-      "height": 1,
-      "cost_phase-fabric": 6
-    },
-    "phase-wall-large": {
-      "name_fr": "Grand mur en tissu phase",
-      "health": 2400,
-      "width": 2,
-      "height": 2,
-      "cost_phase-fabric": 24
-    },
-    "surge-wall": {
-      "name_fr": "Mur en alliage supercharge",
-      "health": 920,
-      "width": 1,
-      "height": 1,
-      "cost_surge-alloy": 6
-    },
-    "surge-wall-large": {
-      "name_fr": "Grand mur en alliage supercharge",
-      "health": 3680,
-      "width": 2,
-      "height": 2,
-      "cost_surge-alloy": 24
+    "overdrive-dome": {
+      "width": 3,
+      "height": 3,
+      "kind": "overdrive",
+      "range": 10.625,
+      "range_phase_boost": 10.625,
+      "speed_boost": 2.5,
+      "energy_consume": 450,
+      "cost_lead": 200,
+      "cost_titanium": 130,
+      "cost_silicon": 130,
+      "cost_plastanium": 80,
+      "cost_surge-alloy": 120
     }
   }
 }
